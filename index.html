@@ -137,7 +137,7 @@ footer{padding:48px 24px 84px;text-align:center;color:var(--mute);font-family:va
   <article class="chapter">
     <div class="chapter-art">
       <div class="arch-wrap">
-        <img src="images/how-we-met.jpg" alt="Sally and Kwame laughing over coffee on the day they met" loading="lazy">
+        <img src="how-we-met.jpg" alt="Sally and Kwame laughing over coffee on the day they met" loading="lazy">
       </div>
     </div>
     <div class="chapter-text">
@@ -152,11 +152,11 @@ footer{padding:48px 24px 84px;text-align:center;color:var(--mute);font-family:va
     <div class="chapter-art">
       <div class="collage-duo">
         <figure class="collage-main" style="margin:0">
-          <img src="images/where-we-are-now.jpg" alt="Sally and Kwame cooking dinner together in their kitchen" loading="lazy">
+          <img src="where-we-are-now.jpg" alt="Sally and Kwame cooking dinner together in their kitchen" loading="lazy">
           <figcaption class="collage-caption">Sunday dinners &amp; crowded counters</figcaption>
         </figure>
         <div class="collage-inset">
-          <img src="images/accra-garden.jpg" alt="Sally and Kwame smiling under blooming bougainvillea in Accra" loading="lazy">
+          <img src="accra-garden.jpg" alt="Sally and Kwame smiling under blooming bougainvillea in Accra" loading="lazy">
         </div>
       </div>
     </div>
@@ -170,7 +170,7 @@ footer{padding:48px 24px 84px;text-align:center;color:var(--mute);font-family:va
   <!-- Chapter 3: Full-Width Panoramic Frame -->
   <article class="chapter-wide">
     <div class="wide-frame">
-      <img src="images/where-we-are-headed.jpg" alt="Sally and Kwame walking hand in hand along the coast at sunset" loading="lazy">
+      <img src="where-we-are-headed.jpg" alt="Sally and Kwame walking hand in hand along the coast at sunset" loading="lazy">
     </div>
     <div class="story-divider" aria-hidden="true"></div>
     <span class="chapter-kicker">Chapter III · 20 June 2027 &amp; Beyond</span>
@@ -212,7 +212,7 @@ footer{padding:48px 24px 84px;text-align:center;color:var(--mute);font-family:va
 
 <footer>Sally &amp; Kwame · 20.06.2027</footer>
 
-<audio id="bgm" autoplay preload="auto" src="audio/how-deep-is-your-love.mp3"></audio>
+<audio id="bgm" autoplay preload="auto" src="how-deep-is-your-love.mp3"></audio>
 
 <button type="button" class="theme-toggle" id="themeBtn" aria-label="Toggle light or dark theme">Dark mode</button>
 
@@ -318,7 +318,7 @@ footer{padding:48px 24px 84px;text-align:center;color:var(--mute);font-family:va
     }
   });
   /* --- Playlist: two tracks, repeating --- */
-  var tracks=["audio/how-deep-is-your-love.mp3","audio/stuck-on-you.mp3"],ti=0;
+  var tracks=["how-deep-is-your-love.mp3","stuck-on-you.mp3"],ti=0;
   audio.addEventListener("ended",function(){ti=(ti+1)%tracks.length;audio.src=tracks[ti];audio.play().catch(function(){});});
   /* --- Welcome gate: the tap that opens the invitation also starts the music --- */
   var gate=document.getElementById("gate");
