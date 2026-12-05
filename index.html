@@ -272,13 +272,29 @@ footer{padding:48px 24px 84px;text-align:center;color:var(--mute);font-family:va
   }
   tick();setInterval(tick,1000);
 
-  document.getElementById("f").addEventListener("submit",function(e){
+  /* --- RSVP: sends each answer into the Google Form's Responses tab --- */
+  var FORM_URL="https://docs.google.com/forms/d/e/1FAIpQLSdvUYan6NAzGrbZDqfs_7U94ICkzhbCqQhlwE09EwGT78g0aA/formResponse";
+  var ENTRY={name:"entry.1038523879",attend:"entry.582513339",guests:"entry.1096700251",note:"entry.1628999955"};
+  var rsvpForm=document.getElementById("f");
+  rsvpForm.addEventListener("submit",function(e){
     e.preventDefault();
-    var n=this.elements.name.value.trim().split(" ")[0];
-    this.style.display="none";
-    var t=document.getElementById("thanks");
-    t.textContent="Thank you, "+n+". We’ve noted your reply.";
-    t.style.display="block";
+    var f=this,btn=f.querySelector("button[type=submit]"),t=document.getElementById("thanks");
+    var full=f.elements.name.value.trim(),first=full.split(" ")[0],declines=f.elements.a.value==="Regretfully declines";
+    var body=new URLSearchParams();
+    body.append(ENTRY.name,full);
+    body.append(ENTRY.attend,f.elements.a.value);
+    body.append(ENTRY.guests,declines?"0":f.elements.n.value);
+    if(ENTRY.note&&f.elements.m.value.trim())body.append(ENTRY.note,f.elements.m.value.trim());
+    btn.disabled=true;btn.textContent="Sending…";
+    fetch(FORM_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:body.toString()}).then(function(){
+      f.style.display="none";
+      t.textContent=declines?"Thank you, "+first+". We’ll miss you, and we’re grateful you let us know.":"Thank you, "+first+". We’ve noted your reply and can’t wait to celebrate with you.";
+      t.style.display="block";
+    },function(){
+      btn.disabled=false;btn.textContent="Send RSVP";
+      t.textContent="Sorry, that didn’t go through. Please check your connection and try again, or call Sarah or Eben above.";
+      t.style.display="block";
+    });
   });
 
   /* --- Theme Toggle --- */
