@@ -249,7 +249,11 @@ footer{padding:48px 24px 84px;text-align:center;color:var(--mute);font-family:va
 
 <footer>Caesar &amp; Sally · 09.01.2027</footer>
 
-<audio id="bgm" autoplay preload="auto" src="how-deep-is-your-love.mp3"></audio>
+<audio id="bgm" autoplay loop preload="auto">
+  <source src="You%27re%20Still%20The%20One.mp3" type="audio/mpeg">
+  <source src="You%E2%80%99re%20Still%20The%20One.mp3" type="audio/mpeg">
+  <source src="youre-still-the-one.mp3" type="audio/mpeg">
+</audio>
 
 <button type="button" class="theme-toggle" id="themeBtn" aria-label="Toggle light or dark theme">Dark mode</button>
 
@@ -354,9 +358,6 @@ footer{padding:48px 24px 84px;text-align:center;color:var(--mute);font-family:va
       startPlayback();
     }
   });
-  /* --- Playlist: two tracks, repeating --- */
-  var tracks=["how-deep-is-your-love.mp3","stuck-on-you.mp3"],ti=0;
-  audio.addEventListener("ended",function(){ti=(ti+1)%tracks.length;audio.src=tracks[ti];audio.play().catch(function(){});});
   /* --- Welcome gate: the tap that opens the invitation also starts the music --- */
   var gate=document.getElementById("gate");
   function openGate(){gate.classList.add("is-open");setTimeout(function(){gate.style.display="none"},800)}
