@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Sally &amp; Kwame – Wedding</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Jost:wght@300;400;500&family=Pinyon+Script&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#fffdf9;--bg2:#f6ebe7;--ink:#1b2a41;--mute:#5d6878;--gold:#9a7a45;--line:#e2d6cf;
 --serif:"Cormorant Garamond",Georgia,serif;--sans:"Jost",system-ui,sans-serif;
@@ -113,9 +113,25 @@ footer{padding:48px 24px 84px;text-align:center;color:var(--mute);font-family:va
 .gate button{font:500 16px var(--sans);background:var(--ink);color:var(--bg);border:0;border-radius:999px;padding:14px 32px;cursor:pointer}
 .gate button:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 @media(prefers-reduced-motion:reduce){.gate{transition:none}}
+.splash{position:fixed;inset:0;z-index:200;background:#000;display:flex;align-items:center;justify-content:center;transition:opacity .9s ease,visibility .9s}
+.splash.is-done{opacity:0;visibility:hidden}
+.gate.is-open{opacity:0;visibility:hidden}
+@media(prefers-reduced-motion:reduce){.splash,.gate{transition:none}}
+.splash svg{width:min(88vw,480px);height:auto;overflow:visible;fill:none;stroke:#d2b176;stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round}
+.splash .ctr{fill:#d2b176;stroke:none}
+.splash .br{stroke-width:1.5;stroke-dasharray:1;stroke-dashoffset:1;animation:draw 1.4s ease .2s forwards}
+.splash .pop{opacity:0;transform-box:fill-box;transform-origin:center;animation:pop .8s cubic-bezier(.2,.8,.3,1) var(--d,1s) forwards}
+.splash .mono{opacity:0;fill:#d2b176;stroke:none;font:400 92px "Pinyon Script","Snell Roundhand",cursive}
+.splash.fonts-ok .mono{animation:rise 1.3s ease .5s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes pop{from{opacity:0;transform:scale(.2)}to{opacity:1;transform:scale(1)}}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.splash .br{animation:none;stroke-dashoffset:0}.splash .pop,.splash .mono,.splash.fonts-ok .mono{animation:none;opacity:1}}
 </style>
 </head>
 <body>
+<noscript><style>.splash{display:none}.gate{opacity:1}</style></noscript>
+<div class="splash" id="splash" aria-hidden="true"><svg viewBox="0 0 400 290" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="S and K monogram"><defs><g id="fl"><ellipse cx="0" cy="-10" rx="5.5" ry="10"/><ellipse cx="0" cy="-10" rx="5.5" ry="10" transform="rotate(72)"/><ellipse cx="0" cy="-10" rx="5.5" ry="10" transform="rotate(144)"/><ellipse cx="0" cy="-10" rx="5.5" ry="10" transform="rotate(216)"/><ellipse cx="0" cy="-10" rx="5.5" ry="10" transform="rotate(288)"/><circle r="2.6" class="ctr"/></g></defs><path class="br" pathLength="1" d="M200 243 L187.6 242.7 L175.3 241.9 L163.2 240.5 L151.2 238.6 L139.5 236.2 L128.2 233.2 L117.3 229.8 L106.8 225.9 L96.8 221.5 L87.5 216.7 L78.7 211.5 L70.7 205.9 L63.4 199.9 L56.8 193.7 L51.1 187.2 L46.2 180.4 L42.1 173.5 L39 166.4 L36.7 159.1 L35.4 151.8 L35 144.5 L35.5 137.1 L37 129.8 L39.4 122.6 L42.6 115.5 L46.8 108.6 L51.8 101.9 L57.7 95.4 L64.3 89.2 L71.8 83.3 L79.9 77.8 L88.7 72.6 L98.2 67.9 L108.2 63.6 L118.8 59.7 L129.7 56.3 L141.1 53.4 L152.9 51.1 L164.8 49.2 L177 48"/><path class="br" pathLength="1" d="M200 243 L212.4 242.7 L224.7 241.9 L236.8 240.5 L248.8 238.6 L260.5 236.2 L271.8 233.2 L282.7 229.8 L293.2 225.9 L303.2 221.5 L312.5 216.7 L321.3 211.5 L329.3 205.9 L336.6 199.9 L343.2 193.7 L348.9 187.2 L353.8 180.4 L357.9 173.5 L361 166.4 L363.3 159.1 L364.6 151.8 L365 144.5 L364.5 137.1 L363 129.8 L360.6 122.6 L357.4 115.5 L353.2 108.6 L348.2 101.9 L342.3 95.4 L335.7 89.2 L328.2 83.3 L320.1 77.8 L311.3 72.6 L301.8 67.9 L291.8 63.6 L281.2 59.7 L270.3 56.3 L258.9 53.4 L247.1 51.1 L235.2 49.2 L223 48"/><g transform="translate(160.1 240.1) rotate(-209.6)"><path class="pop" style="--d:1.00s" d="M0 0 C5 -7 13 -7 18 0 C13 7 5 7 0 0Z"/></g><g transform="translate(239.9 240.1) rotate(389.6)"><path class="pop" style="--d:1.00s" d="M0 0 C5 -7 13 -7 18 0 C13 7 5 7 0 0Z"/></g><g transform="translate(160.1 240.1) rotate(-133.6)"><path class="pop" style="--d:1.00s" d="M0 0 C5 -7 13 -7 18 0 C13 7 5 7 0 0Z"/></g><g transform="translate(239.9 240.1) rotate(313.6)"><path class="pop" style="--d:1.00s" d="M0 0 C5 -7 13 -7 18 0 C13 7 5 7 0 0Z"/></g><g transform="translate(112.6 228.1) rotate(-197.6)"><path class="pop" style="--d:1.07s" d="M0 0 C5 -7 13 -7 18 0 C13 7 5 7 0 0Z"/></g><g transform="translate(287.4 228.1) rotate(377.6)"><path class="pop" style="--d:1.07s" d="M0 0 C5 -7 13 -7 18 0 C13 7 5 7 0 0Z"/></g><g transform="translate(112.6 228.1) rotate(-121.6)"><path class="pop" style="--d:1.07s" d="M0 0 C5 -7 13 -7 18 0 C13 7 5 7 0 0Z"/></g><g transform="translate(287.4 228.1) rotate(301.6)"><path class="pop" style="--d:1.07s" d="M0 0 C5 -7 13 -7 18 0 C13 7 5 7 0 0Z"/></g><g transform="translate(73.6 208) rotate(-182.7)"><path class="pop" style="--d:1.14s" d="M0 0 C5 -7 13 -7 18 0 C13 7 5 7 0 0Z"/></g><g transform="translate(326.4 208) rotate(362.7)"><path class="pop" style="--d:1.14s" d="M0 0 C5 -7 13 -7 18 0 C13 7 5 7 0 0Z"/></g><g transform="translate(73.6 208) rotate(-106.7)"><path class="pop" style="--d:1.14s" d="M0 0 C5 -7 13 -7 18 0 C13 7 5 7 0 0Z"/></g><g transform="translate(326.4 208) rotate(286.7)"><path class="pop" style="--d:1.14s" d="M0 0 C5 -7 13 -7 18 0 C13 7 5 7 0 0Z"/></g><g transform="translate(47 181.7) rotate(-162.2)"><path class="pop" style="--d:1.21s" d="M0 0 C5 -7 13 -7 18 0 C13 7 5 7 0 0Z"/></g><g transform="translate(353 181.7) rotate(342.2)"><path class="pop" style="--d:1.21s" d="M0 0 C5 -7 13 -7 18 0 C13 7 5 7 0 0Z"/></g><g transform="translate(47 181.7) rotate(-86.2)"><path class="pop" style="--d:1.21s" d="M0 0 C5 -7 13 -7 18 0 C13 7 5 7 0 0Z"/></g><g transform="translate(353 181.7) rotate(266.2)"><path class="pop" style="--d:1.21s" d="M0 0 C5 -7 13 -7 18 0 C13 7 5 7 0 0Z"/></g><g transform="translate(35.4 151.8) rotate(-134.7)"><path class="pop" style="--d:1.28s" d="M0 0 C5 -7 13 -7 18 0 C13 7 5 7 0 0Z"/></g><g transform="translate(364.6 151.8) rotate(314.7)"><path class="pop" style="--d:1.28s" d="M0 0 C5 -7 13 -7 18 0 C13 7 5 7 0 0Z"/></g><g transform="translate(35.4 151.8) rotate(-58.7)"><path class="pop" style="--d:1.28s" d="M0 0 C5 -7 13 -7 18 0 C13 7 5 7 0 0Z"/></g><g transform="translate(364.6 151.8) rotate(238.7)"><path class="pop" style="--d:1.28s" d="M0 0 C5 -7 13 -7 18 0 C13 7 5 7 0 0Z"/></g><g transform="translate(39.9 121.3) rotate(-105.2)"><path class="pop" style="--d:1.35s" d="M0 0 C5 -7 13 -7 18 0 C13 7 5 7 0 0Z"/></g><g transform="translate(360.1 121.3) rotate(285.2)"><path class="pop" style="--d:1.35s" d="M0 0 C5 -7 13 -7 18 0 C13 7 5 7 0 0Z"/></g><g transform="translate(39.9 121.3) rotate(-29.2)"><path class="pop" style="--d:1.35s" d="M0 0 C5 -7 13 -7 18 0 C13 7 5 7 0 0Z"/></g><g transform="translate(360.1 121.3) rotate(209.2)"><path class="pop" style="--d:1.35s" d="M0 0 C5 -7 13 -7 18 0 C13 7 5 7 0 0Z"/></g><g transform="translate(60.1 93.1) rotate(-81.5)"><path class="pop" style="--d:1.42s" d="M0 0 C5 -7 13 -7 18 0 C13 7 5 7 0 0Z"/></g><g transform="translate(339.9 93.1) rotate(261.5)"><path class="pop" style="--d:1.42s" d="M0 0 C5 -7 13 -7 18 0 C13 7 5 7 0 0Z"/></g><g transform="translate(60.1 93.1) rotate(-5.5)"><path class="pop" style="--d:1.42s" d="M0 0 C5 -7 13 -7 18 0 C13 7 5 7 0 0Z"/></g><g transform="translate(339.9 93.1) rotate(185.5)"><path class="pop" style="--d:1.42s" d="M0 0 C5 -7 13 -7 18 0 C13 7 5 7 0 0Z"/></g><g transform="translate(93.9 69.9) rotate(-64.5)"><path class="pop" style="--d:1.49s" d="M0 0 C5 -7 13 -7 18 0 C13 7 5 7 0 0Z"/></g><g transform="translate(306.1 69.9) rotate(244.5)"><path class="pop" style="--d:1.49s" d="M0 0 C5 -7 13 -7 18 0 C13 7 5 7 0 0Z"/></g><g transform="translate(93.9 69.9) rotate(11.5)"><path class="pop" style="--d:1.49s" d="M0 0 C5 -7 13 -7 18 0 C13 7 5 7 0 0Z"/></g><g transform="translate(306.1 69.9) rotate(168.5)"><path class="pop" style="--d:1.49s" d="M0 0 C5 -7 13 -7 18 0 C13 7 5 7 0 0Z"/></g><g transform="translate(138.2 54.1) rotate(-51.5)"><path class="pop" style="--d:1.56s" d="M0 0 C5 -7 13 -7 18 0 C13 7 5 7 0 0Z"/></g><g transform="translate(261.8 54.1) rotate(231.5)"><path class="pop" style="--d:1.56s" d="M0 0 C5 -7 13 -7 18 0 C13 7 5 7 0 0Z"/></g><g transform="translate(138.2 54.1) rotate(24.5)"><path class="pop" style="--d:1.56s" d="M0 0 C5 -7 13 -7 18 0 C13 7 5 7 0 0Z"/></g><g transform="translate(261.8 54.1) rotate(155.5)"><path class="pop" style="--d:1.56s" d="M0 0 C5 -7 13 -7 18 0 C13 7 5 7 0 0Z"/></g><g transform="translate(200 243) scale(1.4)"><use class="pop" style="--d:1.9s" href="#fl"/></g><g transform="translate(35 145) scale(0.9)"><use class="pop" style="--d:1.6s" href="#fl"/></g><g transform="translate(365 145) scale(0.9)"><use class="pop" style="--d:1.6s" href="#fl"/></g><g transform="translate(200 45) scale(1.1)"><use class="pop" style="--d:2.0s" href="#fl"/></g><text class="mono" x="200" y="172" text-anchor="middle">S &amp; K</text></svg></div>
 <div class="gate" id="gate" role="dialog" aria-label="Wedding invitation">
   <small>You are invited to the wedding of</small>
   <h2>Sally &amp; Kwame</h2>
@@ -325,6 +341,30 @@ footer{padding:48px 24px 84px;text-align:center;color:var(--mute);font-family:va
   function openGate(){gate.classList.add("is-open");setTimeout(function(){gate.style.display="none"},800)}
   document.getElementById("openBtn").addEventListener("click",function(){startPlayback();openGate()});
   audio.addEventListener("playing",function(){if(!gate.classList.contains("is-open"))openGate()});
+  /* --- Splash: black screen with logo until fonts and photos are ready, then the welcome screen fades in --- */
+  var splash=document.getElementById("splash"),shown=false,t0=Date.now();
+  function reveal(){
+    if(shown)return;shown=true;
+    var wait=Math.max(0,3000-(Date.now()-t0));
+    setTimeout(function(){
+            splash.classList.add("is-done");
+      setTimeout(function(){splash.style.display="none"},1000);
+    },wait);
+  }
+  var fontsReady=(document.fonts&&document.fonts.load)?Promise.all([
+    document.fonts.load('400 20px "Cormorant Garamond"'),
+    document.fonts.load('italic 400 20px "Cormorant Garamond"'),
+    document.fonts.load('300 17px "Jost"'),
+    document.fonts.load('500 16px "Jost"'),
+    document.fonts.load('400 20px "Pinyon Script"','S & K')
+  ]).catch(function(){}):Promise.resolve();
+  var pageLoaded=new Promise(function(r){
+    if(document.readyState==="complete")r();else window.addEventListener("load",r);
+  });
+  var mono=(document.fonts&&document.fonts.load)?document.fonts.load('400 20px "Pinyon Script"','S & K'):Promise.resolve();
+  mono.then(function(){splash.classList.add("fonts-ok")},function(){splash.classList.add("fonts-ok")});
+  Promise.all([fontsReady,pageLoaded]).then(reveal);
+  setTimeout(reveal,4000);
 })();
 </script>
 </body>
