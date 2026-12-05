@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sally &amp; Kwame – Wedding</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fffdf9;--bg2:#f6ebe7;--ink:#1b2a41;--mute:#5d6878;--gold:#9a7a45;--line:#e2d6cf;
+--serif:"Cormorant Garamond",Georgia,serif;--sans:"Jost",system-ui,sans-serif;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121a28;--bg2:#1a2436;--ink:#f3ebe4;--mute:#a9b2c0;--gold:#d2b176;--line:#2c3850;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#121a28;--bg2:#1a2436;--ink:#f3ebe4;--mute:#a9b2c0;--gold:#d2b176;--line:#2c3850;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:300 17px/1.7 var(--sans)}
+h1,h2,h3{font-family:var(--serif);font-weight:400;margin:0}
+a{color:inherit}
+section{padding:88px 24px;max-width:760px;margin:0 auto;text-align:center}
+h2{font-size:clamp(34px,6vw,48px);margin-bottom:20px;font-style:italic}
+p{margin:0 auto 16px;max-width:56ch;color:var(--mute)}
+.hero{min-height:100svh;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:48px 24px;background:var(--bg2);max-width:none}
+.hero .pre{font-family:var(--serif);font-style:italic;font-size:22px;color:var(--gold);margin-bottom:12px}
+.hero h1{font-size:clamp(64px,17vw,148px);line-height:.92;letter-spacing:-.01em}
+.hero h1 span{display:block;font-size:.34em;font-style:italic;color:var(--gold);margin:.15em 0}
+.hero .when{margin-top:36px;font-size:18px;color:var(--ink)}
+#count{display:flex;gap:clamp(18px,5vw,44px);justify-content:center;margin-top:36px}
+#count div{min-width:56px}
+#count b{display:block;font:400 clamp(36px,8vw,56px)/1 var(--serif)}
+#count small{font-size:13px;color:var(--mute)}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);display:flex;gap:24px;justify-content:center;padding:14px 16px;padding-top:calc(14px + env(safe-area-inset-top,0px));font-size:15px;overflow-x:auto}
+nav a{text-decoration:none;color:var(--mute);white-space:nowrap}
+nav a:hover,nav a:focus-visible{color:var(--ink);outline:none;text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:6px}
+.alt{background:var(--bg2);max-width:none}
+.alt>div{max-width:760px;margin:0 auto}
+.tl{list-style:none;padding:0;margin:32px auto 0;max-width:460px;text-align:left}
+.tl li{display:grid;grid-template-columns:92px 1fr;gap:16px;padding:16px 0;border-top:1px solid var(--line)}
+.tl time{font-family:var(--serif);font-size:22px;color:var(--gold)}
+.tl strong{display:block;font-weight:500;color:var(--ink)}
+.tl span{color:var(--mute);font-size:15px}
+form{display:grid;gap:14px;max-width:440px;margin:28px auto 0;text-align:left}
+label{font-size:15px;color:var(--mute);display:grid;gap:6px}
+input,select,textarea{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:12px}
+input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+button{font:500 16px var(--sans);background:var(--ink);color:var(--bg);border:0;border-radius:6px;padding:14px;cursor:pointer}
+#thanks{display:none;margin-top:28px;font-family:var(--serif);font-size:26px;color:var(--ink)}
+footer{padding:48px 24px 64px;text-align:center;color:var(--mute);font-family:var(--serif);font-style:italic;font-size:22px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="hero" id="top">
+  <div class="pre">Together with their families</div>
+  <h1>Sally<span>and</span>Kwame</h1>
+  <div class="when">Sunday, 20 June 2027 · Accra, Ghana</div>
+  <div id="count" aria-live="off"></div>
+</header>
+<nav aria-label="Sections"><a href="#story">Our story</a><a href="#day">The day</a><a href="#venue">Venue</a><a href="#rsvp">RSVP</a></nav>
+
+<section id="story">
+  <h2>Our story</h2>
+  <p>We met on a rainy Tuesday and talked until the café closed. Five years later, we’re still finding things to talk about.</p>
+  <p>We’d love for the people who shaped us to be there as we begin the next chapter.</p>
+</section>
+
+<section class="alt" id="day"><div>
+  <h2>The day</h2>
+  <ul class="tl">
+    <li><time>2:00 pm</time><div><strong>Ceremony</strong><span>Please be seated by 1:45 pm</span></div></li>
+    <li><time>4:00 pm</time><div><strong>Cocktail hour</strong><span>Drinks and small plates in the garden</span></div></li>
+    <li><time>6:00 pm</time><div><strong>Dinner and dancing</strong><span>Toasts, then the dance floor</span></div></li>
+    <li><time>11:00 pm</time><div><strong>Send-off</strong><span>Rides available on request</span></div></li>
+  </ul>
+</div></section>
+
+<section id="venue">
+  <h2>Venue</h2>
+  <p><strong style="font-weight:500;color:var(--ink)">The Garden Pavilion</strong><br>12 Labone Crescent, Accra</p>
+  <p>Dress code: formal. Parking is available on site, and there’s step-free access to every area.</p>
+  <p><a href="https://www.google.com/maps/search/?api=1&amp;query=Accra+Ghana" target="_blank" rel="noopener">Open in Maps</a></p>
+</section>
+
+<section class="alt" id="rsvp"><div>
+  <h2>RSVP</h2>
+  <p>Please reply by 1 May 2027.</p>
+  <form id="f">
+    <label>Full name<input name="name" required autocomplete="name"></label>
+    <label>Will you attend?
+      <select name="a"><option>Joyfully accepts</option><option>Regretfully declines</option></select></label>
+    <label>Number of guests<input name="n" type="number" min="1" max="6" value="1"></label>
+    <label>Dietary needs or a note for us<textarea name="m" rows="3"></textarea></label>
+    <button type="submit">Send RSVP</button>
+  </form>
+  <div id="thanks" role="status"></div>
+</div></section>
+
+<footer>Sally &amp; Kwame · 20.06.2027</footer>
+
+<script>
+(function(){
+  var target=new Date("2027-06-20T14:00:00+00:00").getTime(),el=document.getElementById("count");
+  function tick(){
+    var d=Math.max(0,target-Date.now()),s=Math.floor(d/1000);
+    var v=[["days",Math.floor(s/86400)],["hours",Math.floor(s%86400/3600)],["minutes",Math.floor(s%3600/60)],["seconds",s%60]];
+    el.innerHTML=v.map(function(x){return "<div><b>"+x[1]+"</b><small>"+x[0]+"</small></div>"}).join("");
+  }
+  tick();setInterval(tick,1000);
+  document.getElementById("f").addEventListener("submit",function(e){
+    e.preventDefault();
+    var n=this.elements.name.value.trim().split(" ")[0];
+    this.style.display="none";
+    var t=document.getElementById("thanks");
+    t.textContent="Thank you, "+n+". We’ve noted your reply.";
+    t.style.display="block";
+  });
+})();
+</script>
+</body>
+</html>
