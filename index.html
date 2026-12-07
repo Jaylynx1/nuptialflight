@@ -106,6 +106,11 @@ input,select,textarea{font:inherit;color:var(--ink);background:var(--bg);border:
 input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible{outline:2px solid var(--hot);outline-offset:2px}
 form button{font:500 16px var(--sans);background:var(--ink);color:var(--bg);border:0;border-radius:6px;padding:14px;cursor:pointer}
 #thanks{display:none;margin-top:28px;font-family:var(--serif);font-size:26px;color:var(--ink)}
+label .hint{font-size:13px;opacity:.85}
+.wa-btn{display:inline-flex;align-items:center;gap:10px;margin-top:20px;padding:13px 24px;border-radius:999px;background:#25D366;color:#fff;font:500 16px var(--sans);text-decoration:none;box-shadow:0 10px 24px rgba(37,211,102,.25)}
+.wa-btn[hidden]{display:none}
+.wa-btn:hover,.wa-btn:focus-visible{background:#1ebe5b}
+.rsvp-help{margin:56px 0 0;font-size:15px;color:var(--mute)}
 footer{padding:48px 24px 84px;text-align:center;color:var(--mute);font-family:var(--serif);font-style:italic;font-size:22px}
 .gate{position:fixed;inset:0;z-index:100;background:var(--bg2);color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;transition:opacity .7s ease,visibility .7s}
 .gate.is-open{opacity:0;visibility:hidden}
@@ -234,20 +239,26 @@ footer{padding:48px 24px 84px;text-align:center;color:var(--mute);font-family:va
 
 <section class="alt" id="rsvp"><div>
   <h2>RSVP</h2>
-  <p>To RSVP, kindly contact:</p>
-  <ul class="rsvp-contacts">
-    <li><strong>Sarah</strong><a href="tel:+233542474191">0542474191</a></li>
-    <li><strong>Eben</strong><a href="tel:+233247966946">0247966946</a></li>
-  </ul>
+  <p id="rsvpIntro">Kindly let us know if you’ll be joining us by filling in the form below.</p>
   <form id="f">
     <label>Full name<input name="name" required autocomplete="name"></label>
     <label>Will you attend?
       <select name="a"><option>Joyfully accepts</option><option>Regretfully declines</option></select></label>
     <label>Number of guests<input name="n" type="number" min="1" max="6" value="1"></label>
     <label>Dietary needs or a note for us<textarea name="m" rows="3"></textarea></label>
+    <label>Your WhatsApp number <span class="hint">(optional, to get a summary of your RSVP on WhatsApp)</span><input name="w" type="tel" inputmode="tel" autocomplete="tel" placeholder="e.g. 024 123 4567"></label>
     <button type="submit">Send RSVP</button>
   </form>
   <div id="thanks" role="status"></div>
+  <a id="waBtn" class="wa-btn" target="_blank" rel="noopener" hidden>
+    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.7-1.2 2.2 2.2 0 0 0 .2-1.2c-.1-.1-.3-.2-.5-.3Z"/></svg>
+    <span>Get your RSVP summary on WhatsApp</span>
+  </a>
+  <p class="rsvp-help">Questions? Reach out to:</p>
+  <ul class="rsvp-contacts">
+    <li><strong>Sarah</strong><a href="tel:+233542474191">0542474191</a></li>
+    <li><strong>Eben</strong><a href="tel:+233247966946">0247966946</a></li>
+  </ul>
 </div></section>
 
 <footer>Caesar &amp; Sally · 09.01.2027</footer>
@@ -290,12 +301,31 @@ footer{padding:48px 24px 84px;text-align:center;color:var(--mute);font-family:va
     if(ENTRY.note&&f.elements.m.value.trim())body.append(ENTRY.note,f.elements.m.value.trim());
     btn.disabled=true;btn.textContent="Sending…";
     fetch(FORM_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:body.toString()}).then(function(){
-      f.style.display="none";
+      f.style.display="none";document.getElementById("rsvpIntro").hidden=true;
       t.textContent=declines?"Thank you, "+first+". We’ll miss you, and we’re grateful you let us know.":"Thank you, "+first+". We’ve noted your reply and can’t wait to celebrate with you.";
       t.style.display="block";
+      /* WhatsApp summary for the guest */
+      var guests=declines?"0":f.elements.n.value,note=f.elements.m.value.trim();
+      var msg=["*Caesar & Sally — Wedding RSVP* ❤️","",
+        "Name: "+full,
+        "Response: "+f.elements.a.value,
+        declines?null:"Number of guests: "+guests,
+        note?"Note: "+note:null,"",
+        declines?null:"📅 Saturday, 9 January 2027 · 1:30 pm",
+        declines?null:"⛪ Presbyterian Church of Ghana, Christ Congregation, Akuapem Akropong",
+        declines?null:"📍 https://maps.app.goo.gl/9RphdBWvFLrp6imU6",
+        declines?null:"",
+        "Questions? Sarah 0542474191 · Eben 0247966946",
+        "https://jaylynx1.github.io/nuptialflight/"
+      ].filter(function(x){return x!==null}).join("\n");
+      var num=f.elements.w.value.replace(/[^0-9]/g,"");
+      if(num.charAt(0)==="0")num="233"+num.slice(1);   /* Ghana local format -> international */
+      var wa=document.getElementById("waBtn");
+      wa.href="https://wa.me/"+(num.length>=9?num:"")+"?text="+encodeURIComponent(msg);
+      wa.hidden=false;
     },function(){
       btn.disabled=false;btn.textContent="Send RSVP";
-      t.textContent="Sorry, that didn’t go through. Please check your connection and try again, or call Sarah or Eben above.";
+      t.textContent="Sorry, that didn’t go through. Please check your connection and try again, or call Sarah or Eben below.";
       t.style.display="block";
     });
   });
