@@ -137,6 +137,11 @@ footer{padding:48px 24px 84px;text-align:center;color:var(--mute);font-family:va
 .rsvp-contacts strong{display:block;font-weight:500;letter-spacing:.04em}
 .rsvp-contacts a{color:inherit;text-decoration:none;font-size:18px}
 .rsvp-contacts a:hover,.rsvp-contacts a:focus-visible{text-decoration:underline;text-underline-offset:4px}
+
+/* --- Photo slideshow (crossfade) --- */
+.slide-stack{position:relative;z-index:1;display:block}
+.slide-stack>img.slide-top{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto;opacity:0;transition:opacity 1.4s ease;box-shadow:none;pointer-events:none}
+.slide-stack>img.slide-top.is-in{opacity:1}
 </style>
 </head>
 <body>
@@ -164,7 +169,7 @@ footer{padding:48px 24px 84px;text-align:center;color:var(--mute);font-family:va
   <article class="chapter">
     <div class="chapter-art">
       <div class="arch-wrap">
-        <img src="how-we-met.jpg" alt="Caesar and Sally together" loading="lazy">
+        <img src="photo-01.jpg" alt="Caesar and Sally in front of a white arch, her hand on his shoulder" loading="lazy">
       </div>
     </div>
     <div class="chapter-text">
@@ -180,11 +185,11 @@ footer{padding:48px 24px 84px;text-align:center;color:var(--mute);font-family:va
     <div class="chapter-art">
       <div class="collage-duo">
         <figure class="collage-main" style="margin:0">
-          <img src="where-we-are-now.jpg" alt="Caesar and Sally together" loading="lazy">
+          <img src="photo-02.jpg" alt="Caesar and Sally holding hands and smiling at each other" loading="lazy">
           <figcaption class="collage-caption">January 2023</figcaption>
         </figure>
         <div class="collage-inset">
-          <img src="accra-garden.jpg" alt="Caesar and Sally smiling together" loading="lazy">
+          <img src="photo-03.jpg" alt="Caesar kissing Sally on the cheek" loading="lazy">
         </div>
       </div>
     </div>
@@ -198,7 +203,7 @@ footer{padding:48px 24px 84px;text-align:center;color:var(--mute);font-family:va
   <!-- Chapter 3: Full-Width Panoramic Frame -->
   <article class="chapter-wide">
     <div class="wide-frame">
-      <img src="where-we-are-headed.jpg" alt="Caesar and Sally walking hand in hand" loading="lazy">
+      <img src="photo-04.jpg" alt="Caesar hugging Sally from behind" loading="lazy">
     </div>
     <div class="story-divider" aria-hidden="true"></div>
     <span class="chapter-kicker">Chapter III · 9 January 2027 &amp; Beyond</span>
@@ -399,6 +404,75 @@ footer{padding:48px 24px 84px;text-align:center;color:var(--mute);font-family:va
   });
   Promise.all([fontsReady,pageLoaded]).then(reveal);
   setTimeout(reveal,4000);
+})();
+</script>
+<script src="photos.js"></script>
+<script>
+/* Photo slideshow: frames take turns crossfading through window.WEDDING_PHOTOS */
+(function(){
+  var pool=(window.WEDDING_PHOTOS||[]).map(function(p){return typeof p==="string"?{src:p}:p}).filter(function(p){return p&&p.src});
+  var imgs=[].slice.call(document.querySelectorAll(".arch-wrap img,.collage-main img,.collage-inset img,.wide-frame img"));
+  if(!pool.length||!imgs.length)return;
+  function file(u){return decodeURIComponent((u||"").split("/").pop().split("?")[0])}
+  /* keep the faces in view: turn the face point into an object-position for this frame's shape */
+  function fit(el,p){
+    if(p.focus){el.style.objectPosition=p.focus;return}
+    if(!p.face)return;
+    var w=el.naturalWidth,h=el.naturalHeight,bw=el.clientWidth,bh=el.clientHeight;
+    if(!w||!h||!bw||!bh)return;
+    var s=Math.max(bw/w,bh/h),W=w*s,H=h*s;
+    function pos(f,full,box){return full-box<1?50:Math.max(0,Math.min(100,(f/100*full-box/2)/(full-box)*100))}
+    el.style.objectPosition=pos(p.face[0],W,bw).toFixed(1)+"% "+pos(p.face[1],H,bh).toFixed(1)+"%";
+  }
+  function whenLoaded(el,cb){if(el.complete&&el.naturalWidth)cb();else el.addEventListener("load",cb,{once:true})}
+  var slots=imgs.map(function(img,i){
+    var stack=document.createElement("div");stack.className="slide-stack";
+    img.parentNode.insertBefore(stack,img);stack.appendChild(img);
+    var top=document.createElement("img");top.className="slide-top";top.alt="";top.setAttribute("aria-hidden","true");
+    stack.appendChild(top);
+    var cur=-1,f=file(img.getAttribute("src"));
+    pool.forEach(function(p,k){if(file(p.src)===f)cur=k});
+    if(cur<0){cur=i%pool.length;img.src=pool[cur].src;if(pool[cur].alt)img.alt=pool[cur].alt}
+    var slot={img:img,top:top,cur:cur,busy:false};
+    whenLoaded(img,function(){fit(img,pool[slot.cur])});
+    return slot;
+  });
+  var rt;window.addEventListener("resize",function(){clearTimeout(rt);rt=setTimeout(function(){
+    slots.forEach(function(s){fit(s.img,pool[s.cur])})},150)});
+  if(pool.length<2)return;
+  if(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+  var secs=Math.max(1.5,+window.SLIDE_SECONDS||3);
+  var ptr=0;slots.forEach(function(s){ptr=Math.max(ptr,s.cur+1)});
+  function pick(slot){
+    var used={},n,k;slots.forEach(function(s){used[s.cur]=1});
+    for(n=0;n<pool.length;n++){k=(ptr+n)%pool.length;if(!used[k]){ptr=k+1;return k}}
+    for(n=0;n<pool.length;n++){k=(ptr+n)%pool.length;if(k!==slot.cur){ptr=k+1;return k}}
+    return -1;
+  }
+  function advance(slot){
+    if(slot.busy)return;var k=pick(slot);if(k<0)return;
+    var p=pool[k];slot.busy=true;
+    slot.top.onload=function(){
+      slot.top.onload=null;fit(slot.top,p);
+      requestAnimationFrame(function(){slot.top.classList.add("is-in")});
+      setTimeout(function(){
+        var done=function(){
+          fit(slot.img,p);slot.cur=k;if(p.alt)slot.img.alt=p.alt;
+          slot.top.style.transition="none";slot.top.classList.remove("is-in");
+          void slot.top.offsetWidth;slot.top.style.transition="";slot.busy=false;
+        };
+        slot.img.src=p.src;
+        (slot.img.decode?slot.img.decode():Promise.resolve()).then(done,done);
+      },1500);
+    };
+    slot.top.onerror=function(){slot.top.onerror=null;slot.busy=false};
+    slot.top.src=p.src;
+  }
+  var turn=0;
+  setInterval(function(){
+    if(document.hidden)return;
+    advance(slots[turn%slots.length]);turn++;
+  },secs*1000);
 })();
 </script>
 </body>
