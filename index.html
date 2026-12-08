@@ -48,22 +48,22 @@ nav a:hover,nav a:focus-visible{color:var(--ink);outline:none;text-decoration:un
 /* Arrangement 1: Arch Frame + Offset Gold Hairline */
 .arch-wrap{position:relative;max-width:360px;margin:0 auto;padding:14px 14px 0 0}
 .arch-wrap::after{content:"";position:absolute;inset:0 0 14px 14px;border:1px solid var(--hot);border-radius:999px 999px 10px 10px;pointer-events:none;opacity:.65}
-.arch-wrap img{position:relative;z-index:1;width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:999px 999px 10px 10px;display:block;box-shadow:0 18px 40px rgba(114,47,55,.12)}
+.arch-wrap img{position:relative;z-index:1;width:100%;height:auto;object-fit:cover;border-radius:999px 999px 10px 10px;display:block;box-shadow:0 18px 40px rgba(114,47,55,.12)}
 
 /* Arrangement 2: Overlapping Scrapbook Polaroid Duo */
-.collage-duo{position:relative;max-width:420px;margin:0 auto;padding-bottom:44px}
+.collage-duo{position:relative;max-width:380px;margin:0 auto;padding-bottom:44px}
 .collage-main{background:var(--bg);padding:10px 10px 34px;border:1px solid var(--line);border-radius:4px;box-shadow:0 16px 36px rgba(114,47,55,.1);transform:rotate(-2deg);transition:transform .35s ease}
-.collage-main img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;border-radius:2px}
-.collage-caption{display:block;text-align:center;font-family:var(--serif);font-style:italic;font-size:15px;color:var(--mute);margin-top:10px}
+.collage-main img{width:100%;height:auto;object-fit:cover;display:block;border-radius:2px}
+.collage-caption{display:block;text-align:left;padding-left:6px;font-family:var(--serif);font-style:italic;font-size:15px;color:var(--mute);margin-top:10px}
 .collage-inset{position:absolute;right:-10px;bottom:0;width:46%;background:var(--bg);padding:8px 8px 24px;border:1px solid var(--line);border-radius:4px;box-shadow:0 18px 34px rgba(114,47,55,.16);transform:rotate(4.5deg);transition:transform .35s ease}
-.collage-inset img{width:100%;aspect-ratio:3/4;object-fit:cover;display:block;border-radius:2px}
+.collage-inset img{width:100%;height:auto;object-fit:cover;display:block;border-radius:2px}
 .collage-duo:hover .collage-main{transform:rotate(-0.5deg)}
 .collage-duo:hover .collage-inset{transform:rotate(2deg) translateY(-4px)}
 
 /* Arrangement 3: Panoramic Horizon Banner */
 .chapter-wide{text-align:center;max-width:820px;margin:0 auto}
-.wide-frame{position:relative;padding:12px;border:1px solid var(--line);border-radius:14px;background:var(--bg2);margin-bottom:32px}
-.wide-frame img{width:100%;aspect-ratio:21/9;object-fit:cover;object-position:center 38%;border-radius:8px;display:block}
+.wide-frame{position:relative;padding:12px;border:1px solid var(--line);border-radius:14px;background:var(--bg2);max-width:460px;margin:0 auto 32px}
+.wide-frame img{width:100%;height:auto;object-fit:cover;border-radius:8px;display:block}
 .chapter-wide p{margin:0 auto;max-width:54ch}
 .story-divider{width:1px;height:48px;background:var(--hot);margin:0 auto 28px;opacity:.55}
 
@@ -87,7 +87,6 @@ nav a:hover,nav a:focus-visible{color:var(--ink);outline:none;text-decoration:un
   .chapter p{margin:0 auto}
   .collage-duo{max-width:340px}
   .collage-inset{right:4px;width:44%}
-  .wide-frame img{aspect-ratio:16/10}
 }
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
@@ -144,7 +143,9 @@ footer{padding:48px 24px 84px;text-align:center;color:var(--mute);font-family:va
 .rsvp-contacts a:hover,.rsvp-contacts a:focus-visible{text-decoration:underline;text-underline-offset:4px}
 
 /* --- Photo slideshow (crossfade) --- */
-.slide-stack{position:relative;z-index:1;display:block}
+/* each frame takes the exact shape of the photo it shows, so photos fill it uncropped */
+.slide-stack{position:relative;z-index:1;display:block;transition:height 1.4s ease}
+.slide-stack>img{height:100%!important;aspect-ratio:auto!important}
 .slide-stack>img.slide-top{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto;opacity:0;transition:opacity 1.4s ease;box-shadow:none;pointer-events:none}
 .slide-stack>img.slide-top.is-in{opacity:1}
 .dress-lead{display:block;font-family:var(--serif);font-style:italic;font-size:24px;color:var(--gold);margin-bottom:6px}
@@ -473,6 +474,11 @@ footer{padding:48px 24px 84px;text-align:center;color:var(--mute);font-family:va
     function pos(f,full,box){return full-box<1?50:Math.max(0,Math.min(100,(f/100*full-box/2)/(full-box)*100))}
     el.style.objectPosition=pos(p.face[0],W,bw).toFixed(1)+"% "+pos(p.face[1],H,bh).toFixed(1)+"%";
   }
+  /* make the frame the same shape as the photo, so nothing is cropped */
+  function shape(slot,el){
+    var w=el.naturalWidth,h=el.naturalHeight;if(!w||!h)return;
+    slot.ratio=h/w;slot.stack.style.height=(slot.stack.clientWidth*slot.ratio).toFixed(1)+"px";
+  }
   function whenLoaded(el,cb){if(el.complete&&el.naturalWidth)cb();else el.addEventListener("load",cb,{once:true})}
   var slots=imgs.map(function(img,i){
     var stack=document.createElement("div");stack.className="slide-stack";
@@ -482,12 +488,12 @@ footer{padding:48px 24px 84px;text-align:center;color:var(--mute);font-family:va
     var cur=-1,f=file(img.getAttribute("src"));
     pool.forEach(function(p,k){if(file(p.src)===f)cur=k});
     if(cur<0){cur=i%pool.length;img.src=pool[cur].src;if(pool[cur].alt)img.alt=pool[cur].alt}
-    var slot={img:img,top:top,cur:cur,busy:false};
-    whenLoaded(img,function(){fit(img,pool[slot.cur])});
+    var slot={img:img,top:top,stack:stack,cur:cur,busy:false};
+    whenLoaded(img,function(){shape(slot,img);fit(img,pool[slot.cur])});
     return slot;
   });
   var rt;window.addEventListener("resize",function(){clearTimeout(rt);rt=setTimeout(function(){
-    slots.forEach(function(s){fit(s.img,pool[s.cur])})},150)});
+    slots.forEach(function(s){s.stack.style.transition="none";if(s.ratio)s.stack.style.height=(s.stack.clientWidth*s.ratio).toFixed(1)+"px";void s.stack.offsetWidth;s.stack.style.transition="";fit(s.img,pool[s.cur])})},150)});
   if(pool.length<2)return;
   if(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)return;
   var secs=Math.max(1.5,+window.SLIDE_SECONDS||3);
@@ -502,7 +508,7 @@ footer{padding:48px 24px 84px;text-align:center;color:var(--mute);font-family:va
     if(slot.busy)return;var k=pick(slot);if(k<0)return;
     var p=pool[k];slot.busy=true;
     slot.top.onload=function(){
-      slot.top.onload=null;fit(slot.top,p);
+      slot.top.onload=null;shape(slot,slot.top);fit(slot.top,p);
       requestAnimationFrame(function(){slot.top.classList.add("is-in")});
       setTimeout(function(){
         var done=function(){
