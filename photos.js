@@ -31,4 +31,4 @@ window.WEDDING_PHOTOS = [
 
 // Seconds between changes. One frame changes at a time, so each frame
 // keeps a photo for about (this number x 4) seconds.
-window.SLIDE_SECONDS = 2;
+window.SLIDE_SECONDS = 1.7;
