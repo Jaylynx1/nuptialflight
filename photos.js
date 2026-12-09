@@ -18,7 +18,6 @@ window.WEDDING_PHOTOS = [
   { src: "photo-01.jpg", face: [43, 30], alt: "Caesar and Sally in front of a white arch, her hand on his shoulder" },
   { src: "photo-02.jpg", face: [50, 30], alt: "Caesar and Sally holding hands and smiling at each other" },
   { src: "photo-03.jpg", face: [47, 34], alt: "Caesar kissing Sally on the cheek" },
-  { src: "photo-04.jpg", face: [52, 37], alt: "Caesar hugging Sally from behind" },
   { src: "photo-05.jpg", face: [48, 33], alt: "Caesar and Sally sitting together, smiling" },
   { src: "photo-06.jpg", face: [43, 30], alt: "Sally in a red dress embracing Caesar" },
   { src: "photo-07.jpg", face: [38, 33], alt: "Caesar and Sally in a close embrace" },
@@ -26,6 +25,8 @@ window.WEDDING_PHOTOS = [
   { src: "photo-09.jpg", face: [56, 43], alt: "Sally in a red dress seated, Caesar standing beside her" },
   { src: "photo-10.jpg", face: [52, 34], alt: "Sally looking up at Caesar on the sofa" },
   { src: "photo-11.jpg", face: [49, 45], alt: "Caesar and Sally seated, smiling at each other" },
+  { src: "photo-12.jpg", face: [62, 38], alt: "Caesar taking Sally's hand as she smiles in surprise" },
+  { src: "photo-13.jpg", face: [51, 32], alt: "Sally seated on a sofa with Caesar leaning in behind her" },
 ];
 
 // Seconds between changes. One frame changes at a time, so each frame
